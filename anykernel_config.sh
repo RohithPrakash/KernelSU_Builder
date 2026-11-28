@@ -3,13 +3,13 @@
 
 ### AnyKernel setup
 properties() { '
-kernel.string=LineageOS 23 KernelSU-Next for OnePlus 8T (kebab)
+kernel.string=LineageOS 24 KernelSU-Next + SUSFS for OnePlus 8 (instantnoodle)
 do.devicecheck=1
 do.modules=0
 do.systemless=1
 do.cleanup=1
 do.cleanuponabort=0
-device.name1=kebab
+device.name1=instantnoodle
 supported.versions=
 supported.patchlevels=
 '; } # end properties

@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        version: ["LineageOS-23-kebab", "LineageOS-23.2-kebab"]
+        version: ["LineageOS-24.0-instantnoodle"]
 
     env:
       VERSION: ${{ matrix.version }}
