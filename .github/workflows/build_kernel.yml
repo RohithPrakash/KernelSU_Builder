@@ -290,11 +290,14 @@ jobs:
         uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: kernel-${{ matrix.version }}-build-info
+          name: kernel-${{ matrix.version }}
           path: |
+            ${{ env.ZIP_KSU }}
+            ${{ env.ZIP_NO_KSU }}
             kernel/out/.config
             kernel/out/include/config/auto.conf
           retention-days: 7
+          if-no-files-found: warn
 
       - name: Prepare release notes
         id: release-notes
@@ -399,6 +402,7 @@ jobs:
 
       - name: Make a release
         uses: softprops/action-gh-release@v2
+        continue-on-error: true
         with:
           files: ${{ steps.release-files.outputs.files }}
           token: ${{ secrets.GITHUB_TOKEN }}
